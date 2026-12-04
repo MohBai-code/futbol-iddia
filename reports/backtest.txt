@@ -1,8 +1,8 @@
 Lig              Maç  Bahis  İsabet  Getiri   Model LL  Piyasa LL
 Süper Lig        354     93     55%   -4.5%     0.981     0.957
-Premier League   365     76     49%  -11.9%     1.041     1.031
+Premier League   365     74     50%   -9.2%     1.042     1.034
 Championship     351    102     43%  -22.2%     1.055     1.033
-La Liga          357     86     52%   -8.5%     0.984     0.964
+La Liga          357     85     52%   -9.5%     0.981     0.961
 La Liga 2        372    115     48%  -17.3%     1.006     0.991
 Serie A          380     84     45%  -20.2%     0.949     0.938
 Serie B          365    102     49%  -12.9%     1.032     1.016
@@ -13,7 +13,7 @@ Ligue 2          361    119     61%   +9.7%     1.061     1.043
 Eredivisie       378     48     67%  +10.2%     1.005     1.000
 Belçika Pro Lig  363    110     48%  -15.3%     1.008     0.995
 Portekiz Ligi    367     99     52%   -8.1%     0.921     0.916
-İskoçya Premier  372     69     48%  -14.1%     0.982     0.972
+İskoçya Premier  372     68     49%  -12.9%     0.976     0.964
 Yunanistan Süpe  364     90     63%  +12.7%     0.952     0.938
 
 Getiri: bahis başına sabit 1 birimle ortalama kâr/zarar.
