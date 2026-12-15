@@ -1,20 +1,20 @@
 Lig              Maç  Bahis  İsabet  Getiri   Model LL  Piyasa LL
-Süper Lig        355     96     55%   -3.5%     0.978     0.956
-Premier League   365     74     50%   -9.0%     1.044     1.037
-Championship     351    104     42%  -24.1%     1.069     1.049
-La Liga          357     84     51%   -9.7%     0.980     0.959
-La Liga 2        372    118     48%  -16.2%     1.009     0.991
-Serie A          380     85     45%  -21.1%     0.954     0.940
-Serie B          365    102     52%   -7.2%     1.037     1.018
-Bundesliga       368     62     52%   -9.6%     0.980     0.961
-2. Bundesliga    365     50     52%   -9.4%     1.045     1.027
-Ligue 1          369     94     41%  -27.4%     1.011     0.991
-Ligue 2          364    120     62%  +10.2%     1.058     1.041
-Eredivisie       378     48     67%  +10.2%     1.010     1.005
-Belçika Pro Lig  363    110     48%  -15.3%     1.008     0.995
-Portekiz Ligi    369     99     49%  -12.3%     0.923     0.916
-İskoçya Premier  372     67     49%  -11.6%     0.976     0.963
-Yunanistan Süpe  364     90     62%  +10.7%     0.945     0.932
+Süper Lig        356     94     54%   -5.3%     0.974     0.951
+Premier League   365     73     51%   -7.5%     1.040     1.039
+Championship     351    105     43%  -23.0%     1.070     1.049
+La Liga          357     81     53%   -6.4%     0.983     0.961
+La Liga 2        372    118     48%  -16.3%     1.015     0.997
+Serie A          380     84     44%  -21.9%     0.956     0.947
+Serie B          365    102     51%   -9.2%     1.037     1.017
+Bundesliga       369     62     52%   -9.6%     0.988     0.965
+2. Bundesliga    365     51     53%   -7.3%     1.050     1.033
+Ligue 1          370     95     42%  -26.5%     1.015     0.995
+Ligue 2          368    119     63%  +12.6%     1.060     1.045
+Eredivisie       379     47     68%  +12.5%     1.011     1.005
+Belçika Pro Lig  365    107     48%  -16.0%     1.003     0.990
+Portekiz Ligi    370    100     49%  -12.7%     0.920     0.913
+İskoçya Premier  372     66     48%  -13.1%     0.974     0.962
+Yunanistan Süpe  364     94     62%  +10.0%     0.942     0.926
 
 Getiri: bahis başına sabit 1 birimle ortalama kâr/zarar.
 LL (log kayıp): düşük olan daha isabetli. Model LL > Piyasa LL ise
