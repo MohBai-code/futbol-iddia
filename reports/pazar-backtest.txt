@@ -1,0 +1,32 @@
+Bütün pazarlar · oran 1.40 – 1.60 · her ligin son 380 maçı
+
+Gerçek oranlı pazarlar (MS 1/X/2, 2.5 Alt/Üst) — getiri hesaplanabilir:
+Kural                           Bahis  Beklenen   Gerçek   Getiri
+Hepsi                            2200       61%      63%    -5.4%
+güven en az 1                    1815       62%      63%    -5.0%
+güven en az 2                     397       66%      60%    -7.9%
+güven en az 3                      70       69%      54%   -16.6%
+
+Tahmini oranlı pazarlar — sadece 'dediğimiz olasılık tuttu mu':
+Grup                            Seçim  Beklenen   Gerçek
+Alt/Üst                          1915       63%      66%
+Handikaplı MS                    3086       62%      62%
+Karşılıklı gol                   1618       61%      59%
+Kombine                          1514       62%      62%
+Takım golleri                   10418       62%      62%
+Tek/Çift                           95       59%      52%
+Yarı                                3       60%       0%
+Çifte şans                       2390       62%      62%
+İY/MS                              80       62%      62%
+İkinci yarı                       284       62%      64%
+İkinci yarı alt/üst              2113       61%      60%
+İlk yarı                         2295       63%      62%
+İlk yarı alt/üst                 3489       63%      63%
+Hepsi                           29300       62%      62%
+güven en az 1                   26080       62%      62%
+güven en az 2                    1063       62%      64%
+güven en az 3                       0
+
+Beklenen ≈ Gerçek ise olasılıklar doğru ayarlı demektir. Gerçek, beklenenden belirgin
+düşükse sistem o pazarda kendine fazla güveniyordur. Doğru olasılık tek başına kazanç değildir:
+iddaa'nın oranı adil orandan yüksek olmalı.
