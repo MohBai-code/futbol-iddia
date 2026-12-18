@@ -14,7 +14,7 @@ Eredivisie       379     47     68%  +12.5%     1.011     1.005
 Belçika Pro Lig  365    107     48%  -16.0%     1.003     0.990
 Portekiz Ligi    370    100     49%  -12.7%     0.920     0.913
 İskoçya Premier  372     66     48%  -13.1%     0.974     0.962
-Yunanistan Süpe  364     94     62%  +10.0%     0.942     0.926
+Yunanistan Süpe  364     94     62%  +10.0%     0.940     0.927
 
 Getiri: bahis başına sabit 1 birimle ortalama kâr/zarar.
 LL (log kayıp): düşük olan daha isabetli. Model LL > Piyasa LL ise
