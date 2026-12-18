@@ -18,6 +18,8 @@ yüksek olasılık, küçük kasa payı.
 - `python -m iddia benzer-rapor` — reports/benzer-YYYY-AA-GG.md
 - `python -m iddia aralik [--min 1.40 --max 1.60]` — oranı aralıktaki seçimleri model, benzer oran, puan durumu ve formla tarar → reports/aralik-YYYY-AA-GG.md
 - `python -m iddia aralik-test` — aralık kurallarının geçmiş sınaması
+- `python -m iddia tercih <ev> <dep> [--oran 1 X 2] [--ust o]` — 98 pazar, benzer maçlar (İY/MS skorlu), ana/alternatif/canlı tercih
+- `python -m iddia pazar-tara` / `pazar-test` — bütün pazarlar oran aralığı taraması ve kalibrasyon sınaması
 - `python -m pytest` — testler
 
 ## Otomasyon
@@ -44,6 +46,12 @@ adı alır, maç analizini özete ve `reports/analiz/` altına yazar.
 Değerli oran kuralları 16 ligin 15'inde zarar etti (lig başına -%0,4 ile -%27 arası),
 model log kaybı her ligde piyasadan kötü. Yani "Değerli oranlar" bölümü şu haliyle
 para yatırmaya uygun değil; öncelik modeli iyileştirmek.
+
+## Bütün pazarlar (iddia/pazarlar.py)
+`PAZARLAR` listesi pazar tanımlarıdır (İY + MS skorundan sonuç). Oranı veride olan pazarlar
+`GERCEK_ORAN`; diğerlerinde tahmini oran = 1 / (olasılık × (1 + maçın MS kasa payı)).
+iddaa bülteninden gerçek oran çekmek düşünüldü; resmi API değil, kullanıcı onayı olmadan
+uç nokta denemesi yapılmadı.
 
 ## Sıradaki fikirler
 - Sakatlık/ceza verisi: ücretsiz ve güncel sezonu kapsayan bir kaynak bulunursa aralik sinyallerine ekle

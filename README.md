@@ -89,6 +89,29 @@ dört sinyalle sınanır:
 **Sakatlık/ceza** ücretsiz veride yok. Öne çıkan seçimleri oynamadan önce eksik
 oyunculara Mackolik / Sofascore / Flashscore'dan bak.
 
+## Bütün pazarlar (İY, İY/MS, tüm alt/üstler, handikap...)
+
+98 pazar: MS, çifte şans, İY 1/X/2 ve İY çifte şans, 2. yarı sonucu, İY/MS (9 seçenek),
+0.5–5.5 Alt/Üst, İY ve 2.Y Alt/Üst, ev/deplasman gol alt/üst (maç ve ilk yarı),
+handikaplı MS (-2, -1, +1, +2), KG Var/Yok (maç, İY, 2.Y), tek/çift, toplam gol aralığı,
+hangi yarıda çok gol, kombineler (MS 1 & 2.5 Üst gibi).
+
+Her pazarın olasılığı iki yerden gelir:
+- **Benzer maç:** aynı oranlarla oynanmış geçmiş maçlarda (ilk yarı + maç sonu skoruyla) kaç kez tuttu.
+  Eşleştirme önce MS + 2.5 Alt/Üst oranı + Asya handikap çizgisiyle (en sıkı) yapılır, yeterli maç
+  yoksa gevşetilir.
+- **Model:** iki yarı ayrı Poisson gol dağılımı.
+
+**Tek maç, oranexcel tarzı:** Actions > **Tüm pazar tercih** > ev / deplasman takımı (oranlar
+fikstürde yoksa elle yazılabilir). Ana tercih, alternatifler, canlı (ilk yarı) tercih, İY/MS,
+benzer maç listesi (İY ve MS skorlarıyla) ve 98 pazarın tablosu. Komutla:
+`python -m iddia tercih Galatasaray Fenerbahçe`
+
+**Haftalık tarama:** Actions > **Oran aralığı tara** artık bütün pazarları da tarar
+(`reports/pazar-YYYY-AA-GG.md`). MS 1/X/2 ve 2.5 Alt/Üst dışındaki pazarların oranı ücretsiz
+veride yok; bunlarda maçın kasa payıyla hesaplanan **tahmini oran (≈)** gösterilir, iddaa'daki
+gerçek oranı kontrol et. Olasılıkların geçmişte tutup tutmadığı: `reports/pazar-backtest.txt`.
+
 ## Raporu okumak
 
 - **Lig tabloları:** her maç için 1/X/2, KG Var, 2.5 Üst olasılığı ve gol beklentisi.

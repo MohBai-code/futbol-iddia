@@ -45,6 +45,13 @@ jobs:
         run: |
           set -o pipefail
           python -m iddia aralik --min "$MIN" --max "$MAX" | grep -v '^Rapor yazıldı' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Bütün pazarlar
+        env:
+          MIN: ${{ inputs.min }}
+          MAX: ${{ inputs.max }}
+        run: |
+          set -o pipefail
+          python -m iddia pazar-tara --min "$MIN" --max "$MAX" | grep -v '^Rapor yazıldı' | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Geçmiş test
         if: ${{ inputs.gecmis_test }}
         env:
@@ -55,6 +62,7 @@ jobs:
           echo '## Kuralların geçmişteki sonucu' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           python -m iddia aralik-test --min "$MIN" --max "$MAX" | tee reports/aralik-backtest.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m iddia pazar-test --min "$MIN" --max "$MAX" | tee reports/pazar-backtest.txt | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Raporu depoya kaydet
         run: |

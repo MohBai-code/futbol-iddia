@@ -55,3 +55,9 @@ REPORT_DAYS = 7          # rapor kaç gün ilerisini kapsasın
 ARALIK_MIN = 1.40        # oran bundan BÜYÜK olmalı
 ARALIK_MAX = 1.60        # oran bundan KÜÇÜK olmalı
 ARALIK_FORM_N = 6        # form için son kaç maç
+
+# --- Bütün pazarlar (python -m iddia tercih / pazar-tara) ---
+TERCIH_MIN_ADIL = 1.30   # adil oranı bundan düşük bariz pazarlar (0.5 Üst gibi) tercih olmaz
+TERCIH_UYUM = 0.10       # benzer maç ile model en fazla bu kadar ayrışabilir
+TERCIH_IYMS_MIN = 0.30   # İY/MS tercihi için en az olasılık
+TARAMA_SHOW = 60         # taramada gösterilecek en fazla seçim

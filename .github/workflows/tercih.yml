@@ -1,0 +1,70 @@
+name: Tüm pazar tercih
+
+on:
+  workflow_dispatch:
+    inputs:
+      ev:
+        description: "Ev sahibi takım (örnek: Galatasaray)"
+        required: true
+      deplasman:
+        description: "Deplasman takımı (örnek: Fenerbahçe)"
+        required: true
+      lig:
+        description: "Lig kodu, boş bırakılabilir (T1 Süper Lig, E0 Premier League...)"
+        required: false
+        default: ""
+      oranlar:
+        description: "MS 1 X 2 oranları, fikstürde yoksa (örnek: 1.85 3.50 4.20), boş bırakılabilir"
+        required: false
+        default: ""
+      ust:
+        description: "2.5 Üst oranı, boş bırakılabilir"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-push
+  cancel-in-progress: false
+
+jobs:
+  tercih:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: python -m iddia indir
+      - name: Bütün pazarlar
+        env:
+          EV: ${{ inputs.ev }}
+          DEP: ${{ inputs.deplasman }}
+          LIG: ${{ inputs.lig }}
+          ORANLAR: ${{ inputs.oranlar }}
+          UST: ${{ inputs.ust }}
+        run: |
+          set -o pipefail
+          ARGS=()
+          if [ -n "$LIG" ]; then ARGS+=(--lig "$LIG"); fi
+          if [ -n "$ORANLAR" ]; then read -r A B C <<< "$ORANLAR"; ARGS+=(--oran "$A" "$B" "$C"); fi
+          if [ -n "$UST" ]; then ARGS+=(--ust "$UST"); fi
+          python -m iddia tercih "$EV" "$DEP" "${ARGS[@]}" --kaydet | grep -v '^Kaydedildi' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Depoya kaydet
+        env:
+          EV: ${{ inputs.ev }}
+          DEP: ${{ inputs.deplasman }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/tercih
+          git diff --cached --quiet || git commit -m "Tercih: $EV - $DEP"
+          git pull --rebase && git push

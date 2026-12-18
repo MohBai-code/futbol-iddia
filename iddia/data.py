@@ -18,6 +18,9 @@ ODDS_COLS = {
     "o_2": ["AvgA", "B365A", "PSA"],
     "o_ust": ["Avg>2.5", "B365>2.5", "P>2.5"],
     "o_alt": ["Avg<2.5", "B365<2.5", "P<2.5"],
+    "ah": ["AHh", "BbAHh"],              # Asya handikap çizgisi (ev sahibine göre, ör. -0.75)
+    "o_ahh": ["AvgAHH", "B365AHH", "PAHH", "BbAvAHH"],
+    "o_aha": ["AvgAHA", "B365AHA", "PAHA", "BbAvAHA"],
 }
 
 
@@ -77,6 +80,8 @@ def _read(path) -> pd.DataFrame:
             "away": df["AwayTeam"].astype(str).str.strip(),
             "hg": pd.to_numeric(df.get("FTHG"), errors="coerce"),
             "ag": pd.to_numeric(df.get("FTAG"), errors="coerce"),
+            "iyh": pd.to_numeric(df["HTHG"], errors="coerce") if "HTHG" in df else float("nan"),
+            "iya": pd.to_numeric(df["HTAG"], errors="coerce") if "HTAG" in df else float("nan"),
         }
     )
     for name, candidates in ODDS_COLS.items():

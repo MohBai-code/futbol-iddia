@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from . import aralik, analiz, backtest, benzer, config, data, markets, model, report
+from . import aralik, analiz, pazarlar, backtest, benzer, config, data, markets, model, report
 
 
 def main() -> None:
@@ -27,6 +27,18 @@ def main() -> None:
     sub.add_parser("benzer-rapor", help="Haftanın her maçı için benzer oranlı maç tablosu")
     for name, hlp in (("aralik", "Oranı belli aralıktaki seçimleri model, benzer maç, puan durumu ve formla tara"),
                       ("aralik-test", "Aralık taramasının kurallarını geçmiş maçlarda sına")):
+        r = sub.add_parser(name, help=hlp)
+        r.add_argument("--min", type=lambda v: float(v.replace(",", ".")), default=config.ARALIK_MIN)
+        r.add_argument("--max", type=lambda v: float(v.replace(",", ".")), default=config.ARALIK_MAX)
+    t = sub.add_parser("tercih", help="Tek maç: bütün pazarlar, benzer maçlar, ana/alternatif/canlı tercih")
+    t.add_argument("ev")
+    t.add_argument("deplasman")
+    t.add_argument("--lig", choices=list(config.LEAGUES), default=None)
+    t.add_argument("--oran", nargs=3, metavar=("MS1", "MSX", "MS2"), default=None, help="MS oranları (fikstürde yoksa)")
+    t.add_argument("--ust", default=None, help="2.5 Üst oranı (isteğe bağlı)")
+    t.add_argument("--kaydet", action="store_true")
+    for name, hlp in (("pazar-tara", "Haftanın bütün maçlarında bütün pazarları oran aralığına göre tara"),
+                      ("pazar-test", "Bütün pazar olasılıklarının geçmişte tutup tutmadığını sına")):
         r = sub.add_parser(name, help=hlp)
         r.add_argument("--min", type=lambda v: float(v.replace(",", ".")), default=config.ARALIK_MIN)
         r.add_argument("--max", type=lambda v: float(v.replace(",", ".")), default=config.ARALIK_MAX)
@@ -69,6 +81,25 @@ def main() -> None:
         print(f"Rapor yazıldı: {path}")
     elif args.cmd == "aralik-test":
         print(aralik.backtest(args.min, args.max))
+    elif args.cmd == "tercih":
+        sayi = lambda v: float(str(v).replace(",", "."))  # noqa: E731
+        oran = [sayi(v) for v in args.oran] if args.oran else None
+        text = pazarlar.tercih_raporu(args.ev, args.deplasman, args.lig, oran,
+                                      sayi(args.ust) if args.ust else None)
+        print(text)
+        if args.kaydet:
+            out = config.REPORT_DIR / "tercih"
+            out.mkdir(parents=True, exist_ok=True)
+            from datetime import date
+            name = f"{date.today():%Y-%m-%d}-{analiz.norm(args.ev)}-{analiz.norm(args.deplasman)}.md"
+            (out / name).write_text(text, encoding="utf-8")
+            print(f"Kaydedildi: reports/tercih/{name}")
+    elif args.cmd == "pazar-tara":
+        path = pazarlar.yaz("pazar", pazarlar.tarama_raporu(lo=args.min, hi=args.max))
+        print(path.read_text(encoding="utf-8"))
+        print(f"Rapor yazıldı: {path}")
+    elif args.cmd == "pazar-test":
+        print(pazarlar.test(args.min, args.max))
     elif args.cmd == "backtest":
         print(backtest.run_all())
     elif args.cmd == "mac":
