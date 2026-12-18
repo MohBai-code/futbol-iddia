@@ -27,6 +27,8 @@ jobs:
       - run: python -m iddia backtest | tee reports/backtest.txt
       - run: python -m iddia rapor
       - run: python -m iddia benzer-rapor
+      - run: python -m iddia aralik > /dev/null
+      - run: python -m iddia aralik-test | tee reports/aralik-backtest.txt
       - name: Raporu depoya kaydet
         run: |
           git config user.name "github-actions[bot]"

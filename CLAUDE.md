@@ -16,6 +16,8 @@ yüksek olasılık, küçük kasa payı.
 - `python -m iddia benzer <ms1> <msx> <ms2>` — bu oranlarla açılmış geçmiş maçlar
 - `python -m iddia analiz <ev> <deplasman> [--lig T1] [--kaydet]` — tek maç analizi (form, aralarındaki maçlar, tahmin, yorum)
 - `python -m iddia benzer-rapor` — reports/benzer-YYYY-AA-GG.md
+- `python -m iddia aralik [--min 1.40 --max 1.60]` — oranı aralıktaki seçimleri model, benzer oran, puan durumu ve formla tarar → reports/aralik-YYYY-AA-GG.md
+- `python -m iddia aralik-test` — aralık kurallarının geçmiş sınaması
 - `python -m pytest` — testler
 
 ## Otomasyon
@@ -24,6 +26,8 @@ yüksek olasılık, küçük kasa payı.
 kurulum yok. `.github/workflows/sorgu.yml` elle çalışır: üç MS oranı alır, benzer
 maç tablosunu çalışma özetine yazar. `.github/workflows/analiz.yml` elle çalışır: iki takım
 adı alır, maç analizini özete ve `reports/analiz/` altına yazar.
+`.github/workflows/aralik.yml` elle çalışır: oran aralığı alır, aralık taramasını özete ve
+`reports/` altına yazar. Kullanıcının istediği aralık: 1.40'tan büyük, 1.60'tan küçük.
 
 ## Kurallar
 - Ücretsiz veri ve araçlarla kal; ücretli API önerme (kullanıcı sormadıkça).
@@ -42,6 +46,7 @@ model log kaybı her ligde piyasadan kötü. Yani "Değerli oranlar" bölümü �
 para yatırmaya uygun değil; öncelik modeli iyileştirmek.
 
 ## Sıradaki fikirler
+- Sakatlık/ceza verisi: ücretsiz ve güncel sezonu kapsayan bir kaynak bulunursa aralik sinyallerine ekle
 - `kupon` komutu: oynanan bahisleri CSV'ye kaydet, kâr/zarar ve isabet takibi
 - Şut/isabetli şut verisiyle (HS, HST sütunları) gol beklentisini güçlendirme
 - Raporu her pazartesi otomatik üretme (Windows Görev Zamanlayıcı)

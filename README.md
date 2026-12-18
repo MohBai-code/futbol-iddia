@@ -65,6 +65,30 @@ oranı varsa aynı oranlarla açılmış geçmiş maçların sonuçları.
 Benzerlik: üç oranın her biri ±%4 yakınında (`config.SIMILAR_TOL`). Oranlar maçtan birkaç
 gün önceki piyasa ortalamasıdır; gerçek ilk açılış oranı ücretsiz veride yok.
 
+## Oran aralığı taraması (1.40 – 1.60)
+
+"Önümüzdeki hafta oranı 1.40'tan büyük, 1.60'tan küçük olan seçimlerden hangileri
+her açıdan destekleniyor?" sorusunun cevabı. MS 1/X/2 ve 2.5 Alt/Üst taranır; her seçim
+dört sinyalle sınanır:
+
+| Sinyal | Soru |
+|---|---|
+| Model | Poisson modelinin olasılığı, oranın ima ettiği olasılıktan yüksek mi? |
+| Benzer | Aynı oranlarla oynanmış geçmiş maçlarda bu seçim ima edilenden sık tuttu mu? |
+| Puan | Puan durumu (sıra, maç başı puan, gol ortalaması) destekliyor mu? |
+| Form | Son 6 maçlık form (genel + ev/deplasman) destekliyor mu? |
+
+- **Telefondan:** Actions > **Oran aralığı tara** > Run workflow. Aralığı değiştirebilirsin
+  (varsayılan 1.40 – 1.60). Sonuç çalışmanın özet sayfasında görünür ve
+  `reports/aralik-YYYY-AA-GG.md` olarak kaydedilir.
+- **Otomatik:** salı ve cuma raporuyla birlikte yazılır; kuralların geçmişteki
+  isabeti ve getirisi `reports/aralik-backtest.txt` dosyasındadır.
+- **Komutla:** `python -m iddia aralik --min 1.40 --max 1.60`, geçmiş test:
+  `python -m iddia aralik-test`
+
+**Sakatlık/ceza** ücretsiz veride yok. Öne çıkan seçimleri oynamadan önce eksik
+oyunculara Mackolik / Sofascore / Flashscore'dan bak.
+
 ## Raporu okumak
 
 - **Lig tabloları:** her maç için 1/X/2, KG Var, 2.5 Üst olasılığı ve gol beklentisi.

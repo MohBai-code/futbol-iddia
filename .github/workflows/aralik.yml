@@ -1,0 +1,65 @@
+name: Oran aralığı tara
+
+on:
+  workflow_dispatch:
+    inputs:
+      min:
+        description: "En düşük oran (bundan büyük olanlar)"
+        required: true
+        default: "1.40"
+      max:
+        description: "En yüksek oran (bundan küçük olanlar)"
+        required: true
+        default: "1.60"
+      gecmis_test:
+        description: "Kuralların geçmişteki sonucunu da hesapla (birkaç dakika sürer)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-push
+  cancel-in-progress: false
+
+jobs:
+  aralik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: python -m iddia indir
+      - name: Aralıktaki seçimleri tara
+        env:
+          MIN: ${{ inputs.min }}
+          MAX: ${{ inputs.max }}
+        run: |
+          set -o pipefail
+          python -m iddia aralik --min "$MIN" --max "$MAX" | grep -v '^Rapor yazıldı' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Geçmiş test
+        if: ${{ inputs.gecmis_test }}
+        env:
+          MIN: ${{ inputs.min }}
+          MAX: ${{ inputs.max }}
+        run: |
+          set -o pipefail
+          echo '## Kuralların geçmişteki sonucu' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m iddia aralik-test --min "$MIN" --max "$MAX" | tee reports/aralik-backtest.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Raporu depoya kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet || git commit -m "Aralık taraması: $(date +%F)"
+          git pull --rebase && git push

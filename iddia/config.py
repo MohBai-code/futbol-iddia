@@ -50,3 +50,8 @@ SIMILAR_MIN_N = 30       # bundan az benzer maç varsa "örnek az" uyarısı
 SIMILAR_SHOW = 12        # tabloda listelenecek en yeni maç sayısı
 
 REPORT_DAYS = 7          # rapor kaç gün ilerisini kapsasın
+
+# --- Oran aralığı taraması (python -m iddia aralik) ---
+ARALIK_MIN = 1.40        # oran bundan BÜYÜK olmalı
+ARALIK_MAX = 1.60        # oran bundan KÜÇÜK olmalı
+ARALIK_FORM_N = 6        # form için son kaç maç

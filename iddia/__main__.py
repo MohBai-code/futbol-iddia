@@ -1,8 +1,8 @@
-"""Kullanım: python -m iddia {indir|rapor|backtest|mac|analiz|benzer|benzer-rapor}"""
+"""Kullanım: python -m iddia {indir|rapor|backtest|mac|analiz|benzer|benzer-rapor|aralik|aralik-test}"""
 import argparse
 import sys
 
-from . import analiz, backtest, benzer, config, data, markets, model, report
+from . import aralik, analiz, backtest, benzer, config, data, markets, model, report
 
 
 def main() -> None:
@@ -25,6 +25,11 @@ def main() -> None:
     a.add_argument("--lig", choices=list(config.LEAGUES), default=None, help="Lig kodu (isteğe bağlı)")
     a.add_argument("--kaydet", action="store_true", help="reports/analiz/ altına da yaz")
     sub.add_parser("benzer-rapor", help="Haftanın her maçı için benzer oranlı maç tablosu")
+    for name, hlp in (("aralik", "Oranı belli aralıktaki seçimleri model, benzer maç, puan durumu ve formla tara"),
+                      ("aralik-test", "Aralık taramasının kurallarını geçmiş maçlarda sına")):
+        r = sub.add_parser(name, help=hlp)
+        r.add_argument("--min", type=lambda v: float(v.replace(",", ".")), default=config.ARALIK_MIN)
+        r.add_argument("--max", type=lambda v: float(v.replace(",", ".")), default=config.ARALIK_MAX)
     args = ap.parse_args()
     try:  # Windows konsolunda Türkçe karakterler bozulmasın
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -56,6 +61,14 @@ def main() -> None:
             print(f"Kaydedildi: reports/analiz/{name}")
     elif args.cmd == "benzer-rapor":
         print(f"Rapor yazıldı: {benzer.write()}")
+    elif args.cmd == "aralik":
+        if args.min >= args.max:
+            raise SystemExit("--min, --max'tan küçük olmalı (örnek: --min 1.40 --max 1.60)")
+        path = aralik.write(lo=args.min, hi=args.max)
+        print(path.read_text(encoding="utf-8"))
+        print(f"Rapor yazıldı: {path}")
+    elif args.cmd == "aralik-test":
+        print(aralik.backtest(args.min, args.max))
     elif args.cmd == "backtest":
         print(backtest.run_all())
     elif args.cmd == "mac":
