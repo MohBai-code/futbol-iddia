@@ -2,18 +2,18 @@ Oran aralığı 1.40 < oran < 1.60 · her ligin son 380 maçı
 
 Kural                               Bahis  İsabet  Ort.o   Getiri
 Aralıktaki tüm seçimler              2202     63%   1.51    -4.6%
-  sadece MS 1                         485     68%   1.50    +1.6%
+  sadece MS 1                         486     68%   1.50    +1.6%
   sadece MS X                           0
   sadece MS 2                         204     63%   1.51    -4.5%
-  sadece 2.5 Üst                     1137     62%   1.51    -6.4%
+  sadece 2.5 Üst                     1136     62%   1.51    -6.3%
   sadece 2.5 Alt                      376     60%   1.54    -7.4%
-model sinyali ✅                       893     63%   1.52    -4.5%
-benzer sinyali ✅                     1852     63%   1.52    -5.2%
-puan sinyali ✅                       1643     63%   1.51    -4.6%
-form sinyali ✅                       1155     63%   1.50    -4.8%
-en az 2 sinyal destekliyor           1845     64%   1.51    -4.1%
-en az 3 sinyal destekliyor           1171     62%   1.51    -6.0%
-4 sinyalin 4'ü de destekliyor         374     61%   1.51    -8.1%
+model sinyali ✅                       892     63%   1.52    -4.4%
+benzer sinyali ✅                     1852     63%   1.52    -5.1%
+puan sinyali ✅                       1642     63%   1.51    -4.6%
+form sinyali ✅                       1155     63%   1.50    -4.6%
+en az 2 sinyal destekliyor           1845     64%   1.51    -4.0%
+en az 3 sinyal destekliyor           1170     62%   1.51    -5.9%
+4 sinyalin 4'ü de destekliyor         373     61%   1.51    -7.9%
 
 Getiri: her bahse 1 birim yatırılsa bahis başına ortalama kâr/zarar.
 Bahis şirketi payı yüzünden 'tüm seçimler' satırı genelde %-3 ile %-7 arası çıkar.
