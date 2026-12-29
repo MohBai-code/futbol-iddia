@@ -2,29 +2,29 @@ Bütün pazarlar · oran 1.40 – 1.60 · her ligin son 380 maçı
 
 Gerçek oranlı pazarlar (MS 1/X/2, 2.5 Alt/Üst) — getiri hesaplanabilir:
 Kural                           Bahis  Beklenen   Gerçek   Getiri
-Hepsi                            2202       61%      63%    -4.6%
-güven en az 1                    1810       62%      63%    -4.2%
-güven en az 2                     396       66%      62%    -6.2%
-güven en az 3                      69       69%      55%   -15.4%
+Hepsi                            2208       61%      63%    -4.7%
+güven en az 1                    1816       62%      63%    -4.4%
+güven en az 2                     396       66%      61%    -6.6%
+güven en az 3                      69       69%      54%   -17.6%
 
 Tahmini oranlı pazarlar — sadece 'dediğimiz olasılık tuttu mu':
 Grup                            Seçim  Beklenen   Gerçek
-Alt/Üst                          1923       63%      65%
-Handikaplı MS                    3106       62%      62%
-Karşılıklı gol                   1621       61%      59%
-Kombine                          1521       62%      62%
-Takım golleri                   10410       62%      62%
-Tek/Çift                           94       59%      52%
+Alt/Üst                          1927       63%      65%
+Handikaplı MS                    3110       62%      62%
+Karşılıklı gol                   1630       61%      59%
+Kombine                          1520       62%      62%
+Takım golleri                   10420       62%      62%
+Tek/Çift                           95       59%      53%
 Yarı                                3       60%       0%
-Çifte şans                       2397       62%      62%
+Çifte şans                       2396       62%      62%
 İY/MS                              83       62%      63%
-İkinci yarı                       282       62%      63%
-İkinci yarı alt/üst              2107       61%      60%
-İlk yarı                         2289       63%      62%
-İlk yarı alt/üst                 3474       63%      63%
-Hepsi                           29310       62%      62%
-güven en az 1                   26029       62%      62%
-güven en az 2                    1041       62%      64%
+İkinci yarı                       280       62%      64%
+İkinci yarı alt/üst              2104       61%      59%
+İlk yarı                         2286       63%      62%
+İlk yarı alt/üst                 3470       63%      63%
+Hepsi                           29324       62%      62%
+güven en az 1                   26034       62%      62%
+güven en az 2                    1032       62%      64%
 güven en az 3                       0
 
 Beklenen ≈ Gerçek ise olasılıklar doğru ayarlı demektir. Gerçek, beklenenden belirgin
