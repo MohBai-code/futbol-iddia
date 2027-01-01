@@ -1,19 +1,19 @@
 Oran aralığı 1.40 < oran < 1.60 · her ligin son 380 maçı
 
 Kural                               Bahis  İsabet  Ort.o   Getiri
-Aralıktaki tüm seçimler              2208     63%   1.51    -4.7%
-  sadece MS 1                         486     68%   1.50    +2.3%
+Aralıktaki tüm seçimler              2214     63%   1.51    -4.7%
+  sadece MS 1                         484     68%   1.50    +2.4%
   sadece MS X                           0
-  sadece MS 2                         205     62%   1.51    -5.8%
-  sadece 2.5 Üst                     1144     62%   1.51    -6.6%
-  sadece 2.5 Alt                      373     60%   1.54    -7.5%
-model sinyali ✅                       891     63%   1.52    -4.3%
-benzer sinyali ✅                     1857     63%   1.52    -5.1%
-puan sinyali ✅                       1647     63%   1.51    -4.7%
-form sinyali ✅                       1158     64%   1.50    -4.5%
-en az 2 sinyal destekliyor           1849     64%   1.51    -4.0%
-en az 3 sinyal destekliyor           1173     62%   1.51    -5.9%
-4 sinyalin 4'ü de destekliyor         372     61%   1.51    -7.2%
+  sadece MS 2                         208     62%   1.51    -6.5%
+  sadece 2.5 Üst                     1151     62%   1.51    -6.5%
+  sadece 2.5 Alt                      371     60%   1.54    -7.4%
+model sinyali ✅                       895     63%   1.52    -4.2%
+benzer sinyali ✅                     1863     63%   1.52    -5.3%
+puan sinyali ✅                       1653     63%   1.51    -4.9%
+form sinyali ✅                       1161     63%   1.50    -4.8%
+en az 2 sinyal destekliyor           1854     64%   1.51    -4.1%
+en az 3 sinyal destekliyor           1179     62%   1.51    -6.3%
+4 sinyalin 4'ü de destekliyor         375     61%   1.51    -7.5%
 
 Getiri: her bahse 1 birim yatırılsa bahis başına ortalama kâr/zarar.
 Bahis şirketi payı yüzünden 'tüm seçimler' satırı genelde %-3 ile %-7 arası çıkar.
